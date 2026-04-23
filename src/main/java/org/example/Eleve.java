@@ -2,7 +2,7 @@ package org.example;
 
 import java.util.ArrayList;
 import java.util.List;
-public class Eleve {
+public class Eleve implements Comparable<Eleve> {
     String nom;
     ArrayList<Integer> listeNotes = new ArrayList<>();
     double moyenne ;
@@ -40,5 +40,11 @@ public class Eleve {
     public String toString()
     {
         return " " + nom + "(" + moyenne + ")";
+    }
+
+
+    @Override
+    public int compareTo(Eleve o) {
+        return this.nom.compareTo(o.nom);
     }
 }
